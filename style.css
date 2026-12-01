@@ -1,0 +1,104 @@
+/* 纯静态样式，无外部字体/CDN，使用系统字体栈 */
+:root{
+  --bg:#f4f2ee; --ink:#1f1e1c; --mute:#6f6b65; --line:#dcd8d0; --soft:#e9e6e0; --accent:#8a6a45;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC","Helvetica Neue",Arial,sans-serif;
+  --wrap:1120px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.wrap.narrow{max-width:820px}
+section[id]{scroll-margin-top:24px}
+
+.kicker{margin:0 0 18px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.kicker.small{margin-bottom:8px}
+.todo{color:var(--accent)}
+
+/* Hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:96px 0}
+.hero-ids{margin:0 0 32px;font-size:clamp(28px,3.6vw,46px);line-height:1.3;font-weight:600;letter-spacing:.02em}
+.hero-ids span{display:inline-block}
+.hero-ids .sep{margin:0 .35em;color:var(--line);font-weight:300}
+.hero-thesis{max-width:40em;margin:0 0 28px;font-size:clamp(16px,1.6vw,19px);color:#3d3b37}
+.chips{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 64px;padding:0}
+.chips span{font-size:13px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--mute)}
+.hero-nav{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line)}
+.hero-nav a{flex:1 1 0;min-width:0;padding:20px 0;text-decoration:none;font-size:17px;border-bottom:1px solid var(--line);transition:color .2s}
+.hero-nav a+a{padding-left:24px;border-left:1px solid var(--line)}
+.hero-nav a em{font-style:normal;font-size:12px;color:var(--mute);margin-right:8px;letter-spacing:.1em}
+.hero-nav a:hover,.hero-nav a:focus-visible{color:var(--accent)}
+
+/* Sections */
+.section{padding:120px 0;border-top:1px solid var(--line)}
+.sec-title{margin:0 0 48px;font-size:clamp(24px,3vw,34px);font-weight:600;line-height:1.35}
+
+/* Pipeline */
+.pipeline{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.pipeline li{position:relative;padding:22px 28px 22px 0;border-top:2px solid var(--ink)}
+.pipeline li:not(:last-child)::after{content:"→";position:absolute;right:8px;top:20px;color:var(--mute)}
+.pipeline .idx{display:block;font-size:12px;letter-spacing:.12em;color:var(--mute);margin-bottom:8px}
+.pipeline .txt{display:block;font-size:15px;line-height:1.6}
+.software{padding-top:28px;border-top:1px solid var(--line)}
+.sw-list{margin:0;font-size:15px;color:#3d3b37}
+
+/* Works */
+.works-title{margin:0 0 56px;font-weight:600;line-height:1.45}
+.wt-num{display:block;font-size:clamp(26px,3.4vw,40px)}
+.wt-sub{display:block;margin-top:10px;font-size:clamp(16px,1.7vw,20px);font-weight:400;color:#3d3b37}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.card figure{margin:0 0 20px;background:var(--soft);aspect-ratio:16/10;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover}
+.card h3{margin:0 0 8px;font-size:18px;font-weight:600;line-height:1.5}
+.card .tags{margin:0;font-size:13px;color:var(--mute)}
+
+/* Lists */
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:18px 0;border-bottom:1px solid var(--line);font-size:17px}
+.list li:first-child{border-top:1px solid var(--line)}
+
+/* Contact */
+.contact{margin:0}
+.contact .row{display:flex;align-items:center;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.contact .row:first-child{border-top:1px solid var(--line)}
+.contact dt{width:4em;flex:none;font-size:13px;letter-spacing:.1em;color:var(--mute)}
+.contact dd{margin:0;font-size:17px;display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.copy-btn{font:inherit;font-size:13px;padding:4px 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.copy-btn:hover{background:var(--ink);color:var(--bg)}
+.copy-btn.done{border-color:var(--accent);color:var(--accent);background:transparent}
+
+.foot{padding:40px 0 56px;border-top:1px solid var(--line);font-size:12px;letter-spacing:.15em}
+.foot a{text-decoration:none;color:var(--mute)}
+
+/* Subtle fade-in（仅在 JS 可用且未开启减弱动效时） */
+.js .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+
+/* Responsive */
+@media (max-width:960px){
+  .pipeline{grid-template-columns:1fr}
+  .pipeline li{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+  .pipeline li:first-child{border-top:2px solid var(--ink)}
+  .pipeline li:not(:last-child)::after{content:"↓";right:0;top:16px}
+  .pipeline .idx{margin:2px 0 0;flex:none}
+  .pipeline .txt{padding-right:28px}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .hero{padding:72px 0}
+  .hero-ids span:not(.sep){display:block}
+  .hero-ids .sep{display:none}
+  .chips{margin-bottom:48px}
+  .hero-nav{flex-direction:column}
+  .hero-nav a,.hero-nav a+a{padding:16px 0;border-left:0}
+  .section{padding:80px 0}
+  .sec-title{margin-bottom:32px}
+  .works-title{margin-bottom:36px}
+  .cards{grid-template-columns:1fr;gap:40px}
+  .list li,.contact dd{font-size:16px}
+  .contact .row{gap:16px}
+}
